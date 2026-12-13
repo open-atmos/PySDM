@@ -132,6 +132,8 @@ class ParticleAttributesFactory:
             idx=idx,
             extensive_attribute_storage=None,
             extensive_keys={},
+            maximum_attribute_storage=None,
+            maximum_keys={},
             cell_start=np.zeros(2, dtype=np.int64),
             attributes={},
         )

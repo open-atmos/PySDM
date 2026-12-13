@@ -310,6 +310,7 @@ class CollisionsMethods(BackendMethods):
                         multiplicity,
                         gamma,
                         attributes,
+                        attributes_maximum,
                         coalescence_rate,
                     )
                 else:
@@ -527,7 +528,8 @@ class CollisionsMethods(BackendMethods):
             multiplicity=multiplicity.data,
             idx=idx.data,
             length=len(idx),
-            attributes=attributes.data,
+            attributes_extensive=attributes.data,
+            attributes_maximum=attributes.data[:0],
             gamma=gamma.data,
             rand=rand.data,
             Ec=Ec.data,
