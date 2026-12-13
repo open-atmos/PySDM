@@ -268,7 +268,7 @@ class CollisionsMethods(BackendMethods):
         _break_up = break_up_while if self.formulae.handle_all_breakups else break_up
 
         @numba.njit(**self.default_jit_flags)
-        def body(
+        def body(  # pylint: disable=too-many-locals
             *,
             multiplicity,
             idx,
@@ -289,10 +289,9 @@ class CollisionsMethods(BackendMethods):
             max_multiplicity,
             warn_overflows,
             particle_mass,
-        ):
+        ):  # pylint: disable=not-an-iterable,too-many-nested-blocks,too-many-locals
             assert attributes_maximum.shape[0] == 0
             attributes = attributes_extensive
-            # pylint: disable=not-an-iterable,too-many-nested-blocks,too-many-locals
             for i in numba.prange(length // 2):
                 j, k, skip_pair = pair_indices(i, idx, is_first_in_pair, gamma)
                 if skip_pair:

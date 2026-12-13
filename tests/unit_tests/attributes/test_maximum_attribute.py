@@ -25,6 +25,7 @@ from PySDM.environments import Box
 def test_maximum_attribute(
     backend_instance, kernel_const, multiplicities, tf_in, tf_out
 ):
+    """Tests of maximum attribute handling during coalescence."""
     # Arrange
     attr = "freezing temperature"
 
