@@ -58,7 +58,7 @@ def sampling_new(
     n_inp = int(n_sd * freezing_inp_frac)
     surface_spectrum = Lognormal(
         norm_factor=1,
-        m_mode=surface_median,  # will be median wrongly named TODO PR 1818
+        m_mode=surface_median,  # will be median wrongly named TODO #1818
         s_geom=inp_surface_sigma,
     )
     insoluble_surface_area = surface_spectrum.percentiles(
