@@ -123,6 +123,7 @@ class TestProducts:
         backend = backend_instance_with_jax
         sut = SUT()
         sut.buffer = np.empty(size)
+        sut.counter_value = np.zeros_like(sut.buffer)
         sut.particulator = namedtuple("_", ("dt", "mesh", "environment"))(
             dt=dt,
             mesh=namedtuple("Mesh", ("dv",))(dv=dv),
@@ -163,6 +164,7 @@ class TestProducts:
         backend = backend_instance_with_jax
         sut = SUT()
         sut.buffer = np.empty(size)
+        sut.counter_value = np.zeros_like(sut.buffer)
         sut.particulator = namedtuple("_", ("dt", "mesh", "environment"))(
             dt=dt,
             mesh=namedtuple("Mesh", ("dv",))(dv=dv),

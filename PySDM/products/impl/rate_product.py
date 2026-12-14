@@ -24,8 +24,6 @@ class RateProduct(Product):
         self.counter_value = np.zeros_like(self.buffer)
 
     def notify(self):
-        if self.counter_value is None:
-            self.counter_value = np.zeros_like(self.buffer)
         if self._fetched:
             self.counter_value[:] = 0
             self.timestep_count = 0
@@ -36,8 +34,6 @@ class RateProduct(Product):
         self.timestep_count += 1
 
     def _impl(self, **kwargs):
-        if self.counter_value is None:
-            return np.zeros_like(self.buffer)
         result = self.counter_value.copy()
         if self.timestep_count != 0:
             result[:] /= (
