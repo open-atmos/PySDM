@@ -320,13 +320,7 @@ class TestCollisionMethods:
                         cid=cell_id[j],
                         multiplicity=_multiplicity.data,
                         gamma=_gamma.data,
-                        attributes_extensive=np.empty(
-                            shape=(
-                                0,
-                                0,
-                            )
-                        ),
-                        attributes_maximum=np.empty(
+                        attributes=np.empty(
                             shape=(
                                 0,
                                 0,

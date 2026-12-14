@@ -11,7 +11,6 @@ from PySDM.backends.impl_numba import conf
 from PySDM.backends.impl_numba.atomic_operations import atomic_add
 from PySDM.backends.impl_numba.storage import Storage
 from PySDM.backends.impl_numba.warnings import warn
-from attributes.impl import extensive_attribute
 
 
 @numba.njit(**{**conf.JIT_FLAGS, **{"parallel": False}})
@@ -44,39 +43,20 @@ def flag_zero_multiplicity(j, k, multiplicity, healthy):
 
 @numba.njit(**{**conf.JIT_FLAGS, **{"parallel": False}})
 def coalesce(
-    i,
-    j,
-    k,
-    cid,
-    multiplicity,
-    gamma,
-    attributes_extensive,
-    attributes_maximum,
-    coalescence_rate,
+    i, j, k, cid, multiplicity, gamma, attributes, coalescence_rate
 ):  # pylint: disable=too-many-positional-arguments
     atomic_add(coalescence_rate, cid, gamma[i] * multiplicity[k])
     new_n = multiplicity[j] - gamma[i] * multiplicity[k]
     if new_n > 0:
         multiplicity[j] = new_n
-        for a in range(len(attributes_extensive)):
-            attributes_extensive[a, k] += gamma[i] * attributes_extensive[a, j]
-        for a in range(len(attributes_maximum)):
-            attributes_maximum[a, k] = max(
-                attributes_maximum[a, k], attributes_maximum[a, j]
-            )
+        for a in range(len(attributes)):
+            attributes[a, k] += gamma[i] * attributes[a, j]
     else:  # new_n == 0
         multiplicity[j] = multiplicity[k] // 2
         multiplicity[k] = multiplicity[k] - multiplicity[j]
-        for a in range(len(attributes_extensive)):
-            attributes_extensive[a, j] = (
-                gamma[i] * attributes_extensive[a, j] + attributes_extensive[a, k]
-            )
-            attributes_extensive[a, k] = attributes_extensive[a, j]
-        for a in range(len(attributes_maximum)):
-            attributes_maximum[a, j] = max(
-                attributes_maximum[a, j], attributes_maximum[a, k]
-            )
-            attributes_maximum[a, k] = attributes_maximum[a, j]
+        for a in range(len(attributes)):
+            attributes[a, j] = gamma[i] * attributes[a, j] + attributes[a, k]
+            attributes[a, k] = attributes[a, j]
 
 
 @numba.njit(**{**conf.JIT_FLAGS, **{"parallel": False}})
@@ -442,8 +422,7 @@ class CollisionsMethods(BackendMethods):
             multiplicity,
             idx,
             length,
-            attributes_extensive,
-            attributes_maximum,
+            attributes,
             gamma,
             healthy,
             cell_id,
@@ -465,8 +444,7 @@ class CollisionsMethods(BackendMethods):
                     cell_id[j],
                     multiplicity,
                     gamma,
-                    attributes_extensive,
-                    attributes_maximum,
+                    attributes,
                     coalescence_rate,
                 )
                 flag_zero_multiplicity(j, k, multiplicity, healthy)
@@ -478,8 +456,7 @@ class CollisionsMethods(BackendMethods):
         *,
         multiplicity,
         idx,
-        attributes_extensive,
-        attributes_maximum,
+        attributes,
         gamma,
         healthy,
         cell_id,
@@ -490,8 +467,7 @@ class CollisionsMethods(BackendMethods):
             multiplicity=multiplicity.data,
             idx=idx.data,
             length=len(idx),
-            attributes_extensive=attributes_extensive.data,
-            attributes_maximum=attributes_maximum.data,
+            attributes=attributes.data,
             gamma=gamma.data,
             healthy=healthy.data,
             cell_id=cell_id.data,
@@ -504,8 +480,7 @@ class CollisionsMethods(BackendMethods):
         *,
         multiplicity,
         idx,
-        attributes_extensive,
-        attributes_maximum,
+        attributes,
         gamma,
         rand,
         Ec,
@@ -522,12 +497,11 @@ class CollisionsMethods(BackendMethods):
         max_multiplicity,
     ):
         # pylint: disable=too-many-locals
-        assert attributes_maximum.shape[0] == 0
         self._collision_coalescence_breakup_body(
             multiplicity=multiplicity.data,
             idx=idx.data,
             length=len(idx),
-            attributes=attributes_extensive.data,
+            attributes=attributes.data,
             gamma=gamma.data,
             rand=rand.data,
             Ec=Ec.data,

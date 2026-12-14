@@ -83,8 +83,7 @@ class CollisionsMethods(BackendMethods):
         *,
         multiplicity,
         idx,
-        attributes_extensive,
-        attributes_maximum,
+        attributes,
         gamma,
         healthy,  # pylint: disable=unused-argument
         cell_id,  # pylint: disable=unused-argument
@@ -92,8 +91,6 @@ class CollisionsMethods(BackendMethods):
         is_first_in_pair,
         # TODO #1913: implement rates, multi-cell collisions and healthy
     ):
-        attributes = attributes_extensive
-        assert attributes_maximum.shape[0] == 0
         multiplicity.data, attributes.data = self._collision_coalescence_body(
             multiplicity.data,
             idx.data,
