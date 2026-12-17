@@ -3,11 +3,13 @@ Script to generate docs based on given input directory (first argument)
 and output directory (second argument), includes bibliography logic
 """
 
+import html
 import json
 import os
 import re
 import subprocess
 import sys
+import tomllib
 
 import nbformat
 
@@ -99,6 +101,115 @@ def check_urls(urls_from_json):
         )
 
 
+def _readme_commands(readme_text):
+    """returns lines of fenced code blocks and inline code spans from README.md"""
+    commands = set()
+    for block in re.findall(r"^```[^\n]*\n(.*?)^```", readme_text, re.M | re.S):
+        commands.update(line.strip() for line in block.splitlines())
+    commands.update(span.strip() for span in re.findall(r"``(.+?)``", readme_text))
+    commands.update(
+        span.strip() for span in re.findall(r"(?<!`)`([^`\n]+)`(?!`)", readme_text)
+    )
+    return commands - {""}
+
+
+def _landing_page_commands(landing_html):
+    """returns lines of <code> elements from the landing page template"""
+    commands = set()
+    for block in re.findall(r"<code>(.*?)</code>", landing_html, re.S):
+        commands.update(html.unescape(line).strip() for line in block.splitlines())
+    return commands - {""}
+
+
+def _readme_dependencies(readme_text):
+    """returns lower-cased names of packages linked in the README dependency list"""
+    match = re.search(r"PySDM dependencies are:(.*?)\n\n", readme_text, re.S)
+    assert match, "dependency list not found in README.md"
+    return {name.lower() for name in re.findall(r"\[([^\]]+)\]\(", match.group(1))}
+
+
+def _landing_page_dependencies(landing_html):
+    """returns lower-cased names of packages linked in the landing page dependency list"""
+    match = re.search(r"PySDM depends on(.*?)</p>", landing_html, re.S)
+    assert match, "dependency list not found in index.html.jinja2"
+    return {
+        name.lower() for name in re.findall(r"<a [^>]*>([^<]+)</a>", match.group(1))
+    }
+
+
+def _dependency_problems(readme_text, landing_html):
+    readme_dependencies = _readme_dependencies(readme_text)
+    landing_dependencies = _landing_page_dependencies(landing_html)
+    if readme_dependencies == landing_dependencies:
+        return []
+    return [
+        "dependency lists differ:"
+        f" only in README.md: {sorted(readme_dependencies - landing_dependencies)},"
+        f" only on the landing page: {sorted(landing_dependencies - readme_dependencies)}"
+    ]
+
+
+def _command_problems(readme_commands, landing_commands):
+    return [
+        f"landing page command not found in README.md: {command}"
+        for command in sorted(landing_commands)
+        if re.fullmatch(r"(git clone|jupyter-notebook) .*|pip install [\w-]+", command)
+        and command not in readme_commands
+    ]
+
+
+def _extras_problems(source, commands, defined_groups):
+    problems = []
+    for command in sorted(commands):
+        if not command.startswith("pip install"):
+            continue
+        for package, groups in re.findall(r"([\w/.-]+)\[([^\]]+)\]", command):
+            if not re.search(rf"\"{re.escape(package)}\[[^\]]+\][^\"\s]*\"", command):
+                problems.append(
+                    f"{source}: unquoted {package}[{groups}] (fails in zsh): {command}"
+                )
+            if package not in defined_groups:
+                continue
+            for group in groups.split(","):
+                if group.strip() not in defined_groups[package]:
+                    problems.append(
+                        f"{source}: {package} has no optional dependency group"
+                        f" '{group.strip()}': {command}"
+                    )
+    return problems
+
+
+def check_readme_landing_page_consistency(code_path):
+    """checks if README.md and the docs landing page agree on dependencies and on
+    the install commands, and if the optional dependency groups they use exist"""
+    with open(f"{code_path}/README.md", encoding="utf8") as fin:
+        readme_text = fin.read()
+    with open(f"{code_path}/docs/templates/index.html.jinja2", encoding="utf8") as fin:
+        landing_html = fin.read()
+    defined_groups = {}
+    for package, pyproject_path in (
+        ("PySDM", f"{code_path}/pyproject.toml"),
+        ("PySDM/examples", f"{code_path}/examples/pyproject.toml"),
+    ):
+        with open(pyproject_path, "rb") as fin:
+            defined_groups[package] = tomllib.load(fin)["project"][
+                "optional-dependencies"
+            ]
+
+    readme_commands = _readme_commands(readme_text)
+    landing_commands = _landing_page_commands(landing_html)
+    problems = (
+        _dependency_problems(readme_text, landing_html)
+        + _command_problems(readme_commands, landing_commands)
+        + _extras_problems("README.md", readme_commands, defined_groups)
+        + _extras_problems("index.html.jinja2", landing_commands, defined_groups)
+    )
+    assert not problems, (
+        "README.md and docs/templates/index.html.jinja2 are not consistent:\n\t"
+        + "\n\t".join(problems)
+    )
+
+
 def create_references_html(urls_from_json, code_path):
     """writes HTML file with the reference list"""
     with open(
@@ -150,6 +261,7 @@ def _main():
     generate_badges_md_files()
     urls_from_json = read_urls_from_json(code_path)
     check_urls(urls_from_json)
+    check_readme_landing_page_consistency(code_path)
     create_references_html(urls_from_json, code_path)
     run_pdoc(code_path, out_path)
 
