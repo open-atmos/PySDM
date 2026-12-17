@@ -320,12 +320,8 @@ class TestCollisionMethods:
                         cid=cell_id[j],
                         multiplicity=_multiplicity.data,
                         gamma=_gamma.data,
-                        attributes=np.empty(
-                            shape=(
-                                0,
-                                0,
-                            )
-                        ),
+                        attributes_extensive=np.empty((0, 0)),
+                        attributes_maximum=np.empty((0, 0)),
                         coalescence_rate=np.empty(n_cell),
                     )
                     if _multiplicity.data[j] == 0:
