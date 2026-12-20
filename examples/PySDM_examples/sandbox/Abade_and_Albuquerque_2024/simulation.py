@@ -1,6 +1,7 @@
 import numpy as np
 
 from PySDM_examples.utils import BasicSimulation
+from PySDM_examples.sandbox.Abade_and_Albuquerque_2024.sampling import sampling
 
 from PySDM.particulator import Particulator
 from PySDM.dynamics import (
@@ -18,7 +19,6 @@ from PySDM.products import (
     SpecificIceWaterContent,
 )
 from PySDM.environments import Parcel
-from PySDM_examples.sandbox.Abade_and_Albuquerque_2024.sampling import sampling
 
 
 class Simulation(BasicSimulation):
