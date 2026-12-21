@@ -132,6 +132,7 @@ TEST_SUITES = {
         "Abade_and_Albuquerque_2024",
         "Singer_Ward",
         "Rogers_1975",
+        "Mazur_2027_MSc",
     ],
     "condensation_d": [
         "condensation_adaptivity",
