@@ -55,3 +55,29 @@ def test_all_test_suites_are_on_ci():
         assert len(ci_test_suites_set) > 0
         assert len(ci_test_suites_lst) == len(ci_test_suites_set)
         assert ci_test_suites_set == set(TEST_SUITES.keys())
+
+
+def test_all_example_inits_include_badges():
+    """raise an error if an example __init__.py omits a notebook's badges include"""
+    examples_root = (
+        pathlib.Path(__file__)
+        .parent.parent.parent.absolute()
+        .joinpath("examples")
+        .joinpath("PySDM_examples")
+    )
+    notebooks = findfiles(examples_root, r".*\.ipynb$")
+    assert len(notebooks) > 0
+
+    missing = []
+    for notebook_path in sorted(notebooks):
+        nb_path = pathlib.Path(notebook_path)
+        init_path = nb_path.parent / "__init__.py"
+        expected_include = f".. include:: ./{nb_path.name}.badges.md"
+        if not init_path.is_file():
+            missing.append(f"{init_path} (missing file for {nb_path.name})")
+            continue
+        lines = init_path.read_text(encoding="utf-8").splitlines()
+        if not any(line.strip() == expected_include for line in lines):
+            missing.append(f"{init_path}: missing '{expected_include}'")
+
+    assert not missing, "\n".join(missing)
