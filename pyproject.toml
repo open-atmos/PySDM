@@ -91,7 +91,7 @@ CI_version_pins = [
   "Pint==0.24.4",
   "chempy==0.10.2",
   "pyevtk==1.7.0",
-  "pyparsing==3.3.3",
+  "pyparsing==3.3.4",
 ]
 
 [project.urls]
