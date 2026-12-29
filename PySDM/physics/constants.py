@@ -16,7 +16,13 @@ from .impl.flag import DIMENSIONAL_ANALYSIS
 
 si = pint.UnitRegistry()
 if not DIMENSIONAL_ANALYSIS:
-    si = pint_lite.distill(si, add_prefixes=("hecto", "centi",))
+    si = pint_lite.distill(
+        si,
+        add_prefixes=(
+            "hecto",
+            "centi",
+        ),
+    )
 
 
 def convert_to(value, unit):
