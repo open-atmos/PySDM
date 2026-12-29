@@ -131,7 +131,7 @@ jobs:
             tests/unit_tests/test_imports.py \
             tests/unit_tests/test_particulator.py
 
-      - uses: codecov/codecov-action@v7.1.1
+      - uses: codecov/codecov-action@v7.2.0
         with:
           fail_ci_if_error: true
           verbose: true
@@ -191,7 +191,7 @@ jobs:
             -k "JAX or Jax" --cov-report=xml --cov=PySDM \
             tests/unit_tests
 
-      - uses: codecov/codecov-action@v7.1.1
+      - uses: codecov/codecov-action@v7.2.0
         with:
           fail_ci_if_error: true
           verbose: true
