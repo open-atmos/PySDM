@@ -2,7 +2,7 @@
 
 from PySDM import physics
 from PySDM.formulae import Formulae
-from PySDM.physics import state_variable_triplet as svp
+from PySDM.physics.state_variable_triplet import LibcloudphPlusPlus
 from PySDM.physics.dimensional_analysis import DimensionalAnalysis
 
 
@@ -20,7 +20,7 @@ class TestLibcloudphPlusPlus:
             thd = 300 * physics.si.K
 
             # act
-            temperature = svp.LibcloudphPlusPlus.T(constants, rhod, thd)
+            temperature = LibcloudphPlusPlus.T(constants, rhod, thd)
 
             # assert
             assert temperature.check("[temperature]")
@@ -35,7 +35,7 @@ class TestLibcloudphPlusPlus:
             water_vapour_mixing_ratio = 0.001
 
             # act
-            pressure = svp.LibcloudphPlusPlus.p(
+            pressure = LibcloudphPlusPlus.p(
                 constants, rhod, temperature, water_vapour_mixing_ratio
             )
 
@@ -51,7 +51,7 @@ class TestLibcloudphPlusPlus:
             water_vapour_mixing_ratio = 0.001
 
             # act
-            vapour_pressure = svp.LibcloudphPlusPlus.pv(
+            vapour_pressure = LibcloudphPlusPlus.pv(
                 constants, pressure, water_vapour_mixing_ratio
             )
 
@@ -70,7 +70,7 @@ class TestLibcloudphPlusPlus:
             lv = 1000 * physics.si.kJ / physics.si.kg
 
             # act
-            dthd_dt = svp.LibcloudphPlusPlus.dthd_dt(
+            dthd_dt = LibcloudphPlusPlus.dthd_dt(
                 constants, thd, temperature, d_water_vapour_mixing_ratio__dt, lv
             )
 
@@ -86,7 +86,7 @@ class TestLibcloudphPlusPlus:
             water_vapour_mixing_ratio = 0.001
 
             # act
-            th_dry = svp.LibcloudphPlusPlus.th_dry(
+            th_dry = LibcloudphPlusPlus.th_dry(
                 constants, th_std, water_vapour_mixing_ratio
             )
 
@@ -103,7 +103,7 @@ class TestLibcloudphPlusPlus:
             theta_std = 300 * physics.si.K
 
             # act
-            rho_d = svp.LibcloudphPlusPlus.rho_d(
+            rho_d = LibcloudphPlusPlus.rho_d(
                 constants, pressure, water_vapour_mixing_ratio, theta_std
             )
 
@@ -118,7 +118,7 @@ class TestLibcloudphPlusPlus:
             water_vapour_mixing_ratio = 0.001
 
             # act
-            rho = svp.LibcloudphPlusPlus.rho_of_rhod_and_water_vapour_mixing_ratio(
+            rho = LibcloudphPlusPlus.rho_of_rhod_and_water_vapour_mixing_ratio(
                 rhod,
                 water_vapour_mixing_ratio,
             )
@@ -135,7 +135,7 @@ class TestLibcloudphPlusPlus:
             temperature = 300 * physics.si.K
 
             # act
-            rhod = svp.LibcloudphPlusPlus.rhod_of_pd_T(
+            rhod = LibcloudphPlusPlus.rhod_of_pd_T(
                 constants,
                 pd,
                 temperature,
