@@ -21,6 +21,7 @@ if not DIMENSIONAL_ANALYSIS:
         add_prefixes=(
             "hecto",
             "centi",
+            "micro",
         ),
     )
 
