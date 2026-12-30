@@ -94,7 +94,7 @@ jobs:
         env_vars: PYTHON,RUNNER_OS
 
   unit-tests-with-jit:
-    needs: [ pylint, unit-tests-without-jit-plus-codecov ]
+    needs: [ unit-tests-without-jit-plus-codecov ]
     strategy:
       matrix:
         platform: [ ubuntu-24.04, macos-15, windows-latest ]
@@ -125,7 +125,7 @@ jobs:
           python -m pytest ${{ env.pytest_options }} --timeout=900 --timeout_method=thread tests/${{ matrix.test-suite }}
 
   smoke-tests-with-jit:
-    needs: [ pylint, env-nonunit-tests-setup ]
+    needs: [ env-nonunit-tests-setup ]
     strategy:
       matrix:
         platform: [ ubuntu-24.04, macos-15, windows-latest ]
@@ -184,7 +184,7 @@ jobs:
           python -m pytest ${{ env.pytest_options }} --timeout=900 --timeout_method=thread ${{ matrix.test-suite }}
 
   examples:
-    needs: [pylint, env-nonunit-tests-setup]
+    needs: [env-nonunit-tests-setup]
     strategy:
       matrix:
         platform: [ubuntu-24.04, macos-15, windows-latest]
