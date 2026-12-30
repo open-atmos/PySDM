@@ -37,7 +37,7 @@ class LibcloudphPlusPlus:
 
     # pylint: disable=too-many-arguments
     @staticmethod
-    def dthd_dt(const, rhod, thd, T, d_water_vapour_mixing_ratio__dt, lv):
+    def dthd_dt(const, thd, T, d_water_vapour_mixing_ratio__dt, lv):
         return -lv * d_water_vapour_mixing_ratio__dt / const.c_pd / T * thd
 
     @staticmethod

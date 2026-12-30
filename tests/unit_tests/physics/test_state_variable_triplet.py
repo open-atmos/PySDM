@@ -71,7 +71,7 @@ class TestLibcloudphPlusPlus:
 
             # act
             dthd_dt = svp.LibcloudphPlusPlus.dthd_dt(
-                constants, rhod, thd, temperature, d_water_vapour_mixing_ratio__dt, lv
+                constants, thd, temperature, d_water_vapour_mixing_ratio__dt, lv
             )
 
             # assert

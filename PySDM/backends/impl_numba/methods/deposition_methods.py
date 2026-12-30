@@ -156,7 +156,6 @@ class DepositionMethods(BackendMethods):  # pylint:disable=too-few-public-method
                             assert False
             delta_thd = (
                 formulae.state_variable_triplet__dthd_dt(
-                    rhod=rhod,
                     thd=thd,
                     T=temperature,
                     d_water_vapour_mixing_ratio__dt=delta_rv / sub_time_step,

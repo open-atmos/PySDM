@@ -325,7 +325,6 @@ class CondensationMethods(BackendMethods):
                 dml_dt = (ml_new - ml_old) / timestep
                 d_water_vapour_mixing_ratio__dt_corrected = -dml_dt / m_d
                 dthd_dt_corr = formulae.state_variable_triplet__dthd_dt(
-                    rhod=rhod,
                     thd=thd,
                     T=T,
                     d_water_vapour_mixing_ratio__dt=d_water_vapour_mixing_ratio__dt_corrected,
