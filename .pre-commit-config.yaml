@@ -51,34 +51,35 @@ repos:
 #        additional_dependencies:
 #          - nbformat
 
-  - repo: local
+  - repo: https://github.com/pylint-dev/pylint  # TODO #682
+    rev: v4.2.1
     hooks:
-      - id: pylint-not-examples # TODO #682
-        name: Pylint run on Python files (not in examples/)
-        entry: pylint
-            --unsafe-load-any-extension=y
-            --disable=fixme,invalid-name,missing-function-docstring,missing-class-docstring,protected-access,duplicate-code
+      - id: pylint
         language: system
-        types: [python]
-        files: '^(?!examples/).*\.py$'
-        pass_filenames: true
+        args:
+          [
+            "-rn", # Only display messages
+            "-sn", # Don't display the score
+            "--disable=fixme,invalid-name,too-many-function-args,\
+              unsubscriptable-object,c-extension-no-member,\
+              too-many-statements,too-many-public-methods,too-many-branches,\
+              duplicate-code,missing-function-docstring,missing-module-docstring,\
+              missing-class-docstring,protected-access,too-many-locals,\
+              too-many-instance-attributes,too-few-public-methods,too-many-arguments,
+              "
+          ]
 
-      - id: pylint-examples # TODO #682
-        name: Pylint run on Python files (in examples/)
-        entry: pylint
-            --max-module-lines=550 --unsafe-load-any-extension=y 
-            --disable=fixme,too-many-function-args,unsubscriptable-object,consider-using-with,protected-access,too-many-statements,too-many-public-methods,too-many-branches,duplicate-code,invalid-name,missing-function-docstring,missing-module-docstring,missing-class-docstring,too-many-locals,too-many-instance-attributes,too-few-public-methods,too-many-arguments,c-extension-no-member
-        language: system
-        types: [ python ]
-        files: '^(examples)/.*\.py$'
-        pass_filenames: true
-
-      - id: pylint-notebooks # TODO #682
-        name: Pylint run on Jupyter Notebooks
-        entry: nbqa pylint 
-            --unsafe-load-any-extension=y 
-            --disable=fixme,duplicate-code,invalid-name,trailing-whitespace,line-too-long,missing-function-docstring,wrong-import-position,missing-module-docstring,wrong-import-order,ungrouped-imports,no-member,too-many-locals,unnecessary-lambda-assignment,multiple-imports
-        language: system
-        types: [ jupyter ]
-        pass_filenames: true
-
+  - repo: https://github.com/nbQA-dev/nbQA
+    rev: 1.10.0
+    hooks:
+     - id: nbqa-pyupgrade
+       additional_dependencies: [pyupgrade==3.22.0]
+     - id: nbqa-isort
+       additional_dependencies: [isort==9.0.2]
+     - id: nbqa-pylint
+       additional_dependencies: [pylint==4.2.1]
+       args:
+        - "--disable=fixme,missing-module-docstring,missing-function-docstring,\
+          wrong-import-position,wrong-import-order,duplicate-code,\
+          line-too-long,invalid-name,ungrouped-imports,multiple-imports,\
+          trailing-whitespace,no-member,too-many-locals,unnecessary-lambda-assignment"
