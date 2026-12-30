@@ -1,0 +1,27 @@
+name: howwrong
+
+# How wrong could a formula that a pull request changes be before a unit test notices?
+# The answer is a table in the summary of this job. It never blocks a pull request.
+
+on:
+  pull_request:
+    branches: [ main ]
+    paths: [ 'PySDM/physics/**.py' ]
+
+permissions:
+  contents: read
+
+jobs:
+  changed-formulae:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4.1.6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e .[unit-tests,CI_version_pins]
+      - uses: MichalZajkowski/howwrong/pysdm@c51ab28fcd1994d564474cc469e49f8d94845ce9
