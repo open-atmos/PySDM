@@ -63,7 +63,6 @@ class TestLibcloudphPlusPlus:
         with DimensionalAnalysis():
             # arrange
             constants = Formulae().constants
-            rhod = 1 * physics.si.kg / physics.si.m**3
             thd = 290 * physics.si.K
             temperature = 300 * physics.si.K
             d_water_vapour_mixing_ratio__dt = 0.001 / physics.si.s
