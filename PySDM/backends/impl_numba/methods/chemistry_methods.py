@@ -66,11 +66,9 @@ class ChemistryMethods(BackendMethods):
         assert n_threads == 1
         for i in range(n_cell):
             cell_id = cell_order[i]
-
             cell_start = cell_start_arg[cell_id]
             cell_end = cell_start_arg[cell_id + 1]
-            n_sd_in_cell = cell_end - cell_start
-            if n_sd_in_cell == 0:
+            if cell_end - cell_start == 0:
                 continue
 
             super_droplet_ids = numba.typed.List()

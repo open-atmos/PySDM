@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: |
-          pip install pre-commit
+          pip install pre-commit pylint nbqa
           pre-commit run --all-files --show-diff-on-failure
       - if: ${{ failure() }}
         run: git diff

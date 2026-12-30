@@ -50,3 +50,35 @@ repos:
 #        name: check notebook using open-atmos-jupyter-utils
 #        additional_dependencies:
 #          - nbformat
+
+  - repo: local
+    hooks:
+      - id: pylint-not-examples # TODO #682
+        name: Pylint run on Python files (not in examples/)
+        entry: pylint
+            --unsafe-load-any-extension=y
+            --disable=fixme,invalid-name,missing-function-docstring,missing-class-docstring,protected-access,duplicate-code
+        language: system
+        types: [python]
+        files: '^(?!examples/).*\.py$'
+        pass_filenames: true
+
+      - id: pylint-examples # TODO #682
+        name: Pylint run on Python files (in examples/)
+        entry: pylint
+            --max-module-lines=550 --unsafe-load-any-extension=y 
+            --disable=fixme,too-many-function-args,unsubscriptable-object,consider-using-with,protected-access,too-many-statements,too-many-public-methods,too-many-branches,duplicate-code,invalid-name,missing-function-docstring,missing-module-docstring,missing-class-docstring,too-many-locals,too-many-instance-attributes,too-few-public-methods,too-many-arguments,c-extension-no-member
+        language: system
+        types: [ python ]
+        files: '^(examples)/.*\.py$'
+        pass_filenames: true
+
+      - id: pylint-notebooks # TODO #682
+        name: Pylint run on Jupyter Notebooks
+        entry: nbqa pylint 
+            --unsafe-load-any-extension=y 
+            --disable=fixme,duplicate-code,invalid-name,trailing-whitespace,line-too-long,missing-function-docstring,wrong-import-position,missing-module-docstring,wrong-import-order,ungrouped-imports,no-member,too-many-locals,unnecessary-lambda-assignment,multiple-imports
+        language: system
+        types: [ jupyter ]
+        pass_filenames: true
+
