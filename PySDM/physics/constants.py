@@ -22,6 +22,7 @@ if not DIMENSIONAL_ANALYSIS:
             "hecto",
             "centi",
             "micro",
+            "milli",
         ),
     )
 
