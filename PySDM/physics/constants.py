@@ -6,6 +6,7 @@ purposes and mocked with `pint_lite.LiteUnitRegistry` version by default.
 
 import os
 import time
+from dataclasses import make_dataclass
 
 import numpy as np
 import pint
@@ -25,6 +26,7 @@ if not DIMENSIONAL_ANALYSIS:
             "milli",
         ),
     )
+    si = make_dataclass("FakeUnitRegistry", si._fields)(*si)
 
 
 def convert_to(value, unit):
