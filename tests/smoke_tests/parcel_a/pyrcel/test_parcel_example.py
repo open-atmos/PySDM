@@ -18,7 +18,7 @@ class TestParcelExample:  # pylint: disable=too-few-public-methods
     @pytest.mark.parametrize("s_max, s_250m, T_250m", ((0.62, 0.139, 272.2),))
     @pytest.mark.parametrize("scipy_solver", (pytest.param(True), pytest.param(False)))
     @pytest.mark.xfail(
-        strict=True
+        strict=True, raises=AssertionError
     )  # TODO #1246 s_250m (only) fails for both solver options
     def test_humidity_and_temperature_profile(s_max, s_250m, T_250m, scipy_solver):
         # arrange
@@ -44,7 +44,7 @@ class TestParcelExample:  # pylint: disable=too-few-public-methods
             settings,
             products=(
                 ParcelDisplacement(name="z"),
-                AmbientRelativeHumidity(name="RH_percent", unit="%"),
+                AmbientRelativeHumidity(name="RH_percent", unit="%", var="RH"),
                 AmbientTemperature(name="T"),
             ),
             scipy_solver=scipy_solver,
@@ -54,7 +54,7 @@ class TestParcelExample:  # pylint: disable=too-few-public-methods
         output = simulation.run()
 
         # assert
-        print(np.nanmax((np.asarray(output["products"]["RH"])) - 1) * 100, s_max)
+        print(np.nanmax((np.asarray(output["products"]["RH_percent"])) - 100), s_max)
         print(output["products"]["T"][-1], T_250m)
         print(output["products"]["RH_percent"][-1] - 100, s_250m)
         np.testing.assert_approx_equal(

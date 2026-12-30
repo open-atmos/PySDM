@@ -77,10 +77,12 @@ class TestConservation:
         )
         simulation = Simulation(settings)
         env = simulation.particulator.environment
-        thd0 = env["thd"]
+        thd0 = env["thd"].to_ndarray()
 
         # Act
         simulation.run()
 
         # Assert
-        np.testing.assert_array_almost_equal(thd0.to_ndarray(), env["thd"].to_ndarray())
+        np.testing.assert_array_almost_equal(
+            actual=env["thd"].to_ndarray(), desired=thd0, decimal=3
+        )
