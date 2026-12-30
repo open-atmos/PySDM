@@ -1,16 +1,18 @@
-import pytest
-import numpy as np
+"""dimensionality checks"""
 
 from PySDM import physics
-from PySDM.formulae import _choices, Formulae
-from PySDM.physics import state_variable_triplet
+from PySDM.formulae import Formulae
+from PySDM.physics import state_variable_triplet as svp
 from PySDM.physics.dimensional_analysis import DimensionalAnalysis
 
 
 class TestLibcloudphPlusPlus:
+    """libcloudph++ formulae"""
+
+    # pylint:disable=missing-function-docstring
+
     @staticmethod
     def test_unit_temperature():
-        """checks dimensionality of the returned value"""
         with DimensionalAnalysis():
             # arrange
             constants = Formulae().constants
@@ -18,16 +20,13 @@ class TestLibcloudphPlusPlus:
             thd = 300 * physics.si.K
 
             # act
-            temperature = state_variable_triplet.LibcloudphPlusPlus.T(
-                constants, rhod, thd
-            )
+            temperature = svp.LibcloudphPlusPlus.T(constants, rhod, thd)
 
             # assert
             assert temperature.check("[temperature]")
 
     @staticmethod
     def test_unit_pressere():
-        """checks dimensionality of the returned value"""
         with DimensionalAnalysis():
             # arrange
             constants = Formulae().constants
@@ -36,7 +35,7 @@ class TestLibcloudphPlusPlus:
             water_vapour_mixing_ratio = 0.001
 
             # act
-            pressure = state_variable_triplet.LibcloudphPlusPlus.p(
+            pressure = svp.LibcloudphPlusPlus.p(
                 constants, rhod, temperature, water_vapour_mixing_ratio
             )
 
@@ -45,7 +44,6 @@ class TestLibcloudphPlusPlus:
 
     @staticmethod
     def test_unit_vapour_pressere():
-        """checks dimensionality of the returned value"""
         with DimensionalAnalysis():
             # arrange
             constants = Formulae().constants
@@ -53,7 +51,7 @@ class TestLibcloudphPlusPlus:
             water_vapour_mixing_ratio = 0.001
 
             # act
-            vapour_pressure = state_variable_triplet.LibcloudphPlusPlus.pv(
+            vapour_pressure = svp.LibcloudphPlusPlus.pv(
                 constants, pressure, water_vapour_mixing_ratio
             )
 
@@ -62,7 +60,6 @@ class TestLibcloudphPlusPlus:
 
     @staticmethod
     def test_unit_dthd_dt():
-        """checks dimensionality of the returned value"""
         with DimensionalAnalysis():
             # arrange
             constants = Formulae().constants
@@ -73,7 +70,7 @@ class TestLibcloudphPlusPlus:
             lv = 1000 * physics.si.kJ / physics.si.kg
 
             # act
-            dthd_dt = state_variable_triplet.LibcloudphPlusPlus.dthd_dt(
+            dthd_dt = svp.LibcloudphPlusPlus.dthd_dt(
                 constants, rhod, thd, temperature, d_water_vapour_mixing_ratio__dt, lv
             )
 
@@ -82,7 +79,6 @@ class TestLibcloudphPlusPlus:
 
     @staticmethod
     def test_unit_th_dry():
-        """checks dimensionality of the returned value"""
         with DimensionalAnalysis():
             # arrange
             constants = Formulae().constants
@@ -90,7 +86,7 @@ class TestLibcloudphPlusPlus:
             water_vapour_mixing_ratio = 0.001
 
             # act
-            th_dry = state_variable_triplet.LibcloudphPlusPlus.th_dry(
+            th_dry = svp.LibcloudphPlusPlus.th_dry(
                 constants, th_std, water_vapour_mixing_ratio
             )
 
@@ -99,7 +95,6 @@ class TestLibcloudphPlusPlus:
 
     @staticmethod
     def test_unit_rho_d():
-        """checks dimensionality of the returned value"""
         with DimensionalAnalysis():
             # arrange
             constants = Formulae().constants
@@ -108,7 +103,7 @@ class TestLibcloudphPlusPlus:
             theta_std = 300 * physics.si.K
 
             # act
-            rho_d = state_variable_triplet.LibcloudphPlusPlus.rho_d(
+            rho_d = svp.LibcloudphPlusPlus.rho_d(
                 constants, pressure, water_vapour_mixing_ratio, theta_std
             )
 
@@ -117,14 +112,13 @@ class TestLibcloudphPlusPlus:
 
     @staticmethod
     def test_unit_rho_of_rhod_and_water_vapour_mixing_ratio():
-        """checks dimensionality of the returned value"""
         with DimensionalAnalysis():
             # arrange
             rhod = 1 * physics.si.kg / physics.si.m**3
             water_vapour_mixing_ratio = 0.001
 
             # act
-            rho = state_variable_triplet.LibcloudphPlusPlus.rho_of_rhod_and_water_vapour_mixing_ratio(
+            rho = svp.LibcloudphPlusPlus.rho_of_rhod_and_water_vapour_mixing_ratio(
                 rhod,
                 water_vapour_mixing_ratio,
             )
@@ -133,8 +127,7 @@ class TestLibcloudphPlusPlus:
             assert rho.check("[density]")
 
     @staticmethod
-    def test_unit_rhod_of_pd_T():
-        """checks dimensionality of the returned value"""
+    def test_unit_rhod_of_pd_temperature():
         with DimensionalAnalysis():
             # arrange
             constants = Formulae().constants
@@ -142,11 +135,11 @@ class TestLibcloudphPlusPlus:
             temperature = 300 * physics.si.K
 
             # act
-            rhod_of_pd_T = state_variable_triplet.LibcloudphPlusPlus.rhod_of_pd_T(
+            rhod = svp.LibcloudphPlusPlus.rhod_of_pd_T(
                 constants,
                 pd,
                 temperature,
             )
 
             # assert
-            assert rhod_of_pd_T.check("[density]")
+            assert rhod.check("[density]")
