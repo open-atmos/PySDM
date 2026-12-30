@@ -24,6 +24,12 @@ if not DIMENSIONAL_ANALYSIS:
             "centi",
             "micro",
             "milli",
+            "nano",
+        ),
+        add_units=(
+            "hertz",
+            "permille",
+            "percent",
         ),
     )
     si = make_dataclass("FakeUnitRegistry", si._fields)(*si)
