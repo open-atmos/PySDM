@@ -129,10 +129,11 @@ jobs:
         test-suite: [ "unit_tests/!(dynamics)", "unit_tests/dynamics/!(condensation|collisions)", "unit_tests/dynamics/condensation", "unit_tests/dynamics/collisions" ]
         exclude:
           - platform: "macos-15"
-            test-suite:
-#              - "unit_tests/!(dynamics)"
-              - "unit_tests/dynamics/condensation",
-              - "unit_tests/dynamics/collisions"
+            test-suite: "unit_tests/!(dynamics)"
+          - platform: "macos-15"
+            test-suite: "unit_tests/dynamics/condensation"
+          - platform: "macos-15"
+            test-suite: "unit_tests/dynamics/collisions"
         include:
           - platform: "macos-15"
             test-suite: "unit_tests/dynamics/condensation, unit_tests/dynamics/collisions"
@@ -173,11 +174,13 @@ jobs:
           - "tests/smoke_tests/kinematic_2d"
         include:
           - platform: "macos-15"
-            test-suite:
-              - "tests/smoke_tests/parcel_a" # TODO #1406 was excluded
-              - "tests/smoke_tests/no_env tests/smoke_tests/box tests/tutorials_tests" # TODO #1406 was excluded
-              - "tests/smoke_tests/parcel_b tests/smoke_tests/parcel_c tests/smoke_tests/parcel_d"
-              - "tests/smoke_tests/no_env tests/tutorials_tests tests/smoke_tests/kinematic_2d tests/smoke_tests/kinematic_1d"
+            test-suite: "tests/smoke_tests/parcel_a" # TODO #1406 was excluded
+          - platform: "macos-15"
+            test-suite: "tests/smoke_tests/no_env tests/smoke_tests/box tests/tutorials_tests" # TODO #1406 was excluded
+          - platform: "macos-15"
+            test-suite: "tests/smoke_tests/parcel_b tests/smoke_tests/parcel_c tests/smoke_tests/parcel_d"
+          - platform: "macos-15"
+            test-suite: "tests/smoke_tests/no_env tests/tutorials_tests tests/smoke_tests/kinematic_2d tests/smoke_tests/kinematic_1d"
       fail-fast: true
     runs-on: ${{ matrix.platform }}
     timeout-minutes: ${{ startsWith(matrix.platform, 'windows-') && 35 || 25 }}
@@ -222,19 +225,24 @@ jobs:
         include:
           - platform: macos-15
             python-version: "3.12"
-            test-suite:
-              - "multi-process_a,multi-process_b,multi-process_c_breakup"
-              - "multi-process_d,multi-process_e,coagulation,condensation_a"
-              - "condensation_b,condensation_c,condensation_d"
-              - "immersion_freezing,homogeneous_freezing,isotopes_chemistry_extraterrestrial"
+            test-suite: "multi-process_a,multi-process_b,multi-process_c_breakup"
+          - platform: macos-15
+            python-version: "3.12"
+            test-suite: "multi-process_d,multi-process_e,coagulation,condensation_a"
+          - platform: macos-15
+            python-version: "3.12"
+            test-suite: "condensation_b,condensation_c,condensation_d"
+          - platform: macos-15
+            python-version: "3.12"
+            test-suite: "immersion_freezing,homogeneous_freezing,isotopes_chemistry_extraterrestrial"
         exclude:
           # TODO #1870
           - platform: "ubuntu-24.04"
             test-suite: "homogeneous_freezing"
           - platform: "windows-latest"
-            test-suite:
-              - "homogeneous_freezing"
-              - "coagulation"
+            test-suite: "homogeneous_freezing"
+          - platform: "windows-latest"
+            test-suite: "coagulation"
       fail-fast: false
     runs-on: ${{ matrix.platform }}
     timeout-minutes: ${{ startsWith(matrix.platform, 'windows-') && 35 || 30 }}
