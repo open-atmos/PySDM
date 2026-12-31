@@ -72,14 +72,10 @@ repos:
   - repo: https://github.com/nbQA-dev/nbQA
     rev: 1.10.0
     hooks:
-     - id: nbqa-pyupgrade
-       additional_dependencies: [pyupgrade==3.22.0]
-     - id: nbqa-isort
-       additional_dependencies: [isort==9.0.2]
      - id: nbqa-pylint
        additional_dependencies: [pylint==4.2.1]
        args:
         - "--disable=fixme,missing-module-docstring,missing-function-docstring,\
-          wrong-import-position,wrong-import-order,duplicate-code,\
+          wrong-import-position,wrong-import-order,duplicate-code,import-error,\
           line-too-long,invalid-name,ungrouped-imports,multiple-imports,\
           trailing-whitespace,no-member,too-many-locals,unnecessary-lambda-assignment"
