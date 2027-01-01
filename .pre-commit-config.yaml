@@ -55,24 +55,46 @@ repos:
     rev: v4.2.1
     hooks:
       - id: pylint
+        name: pylint on python files (not examples))
         language: system
+        types: [ python ]
+        exclude: ^examples/
         args:
           [
             "-rn", # Only display messages
             "-sn", # Don't display the score
-            "--disable=fixme,invalid-name,too-many-function-args,\
-              unsubscriptable-object,c-extension-no-member,\
-              too-many-statements,too-many-public-methods,too-many-branches,\
-              duplicate-code,missing-function-docstring,missing-module-docstring,\
-              missing-class-docstring,protected-access,too-many-locals,\
-              too-many-instance-attributes,too-few-public-methods,too-many-arguments,
-              "
+            "--unsafe-load-any-extension=y",
+            "--disable=fixme,invalid-name,missing-function-docstring,\
+              missing-class-docstring,protected-access,duplicate-code"
+          ]
+
+  - repo: https://github.com/pylint-dev/pylint  # TODO #682
+    rev: v4.2.1
+    hooks:
+      - id: pylint
+        name: pylint on python files (examples)
+        language: system
+        types: [ python ]
+        files: ^examples/
+        args:
+          [
+            "-rn", # Only display messages
+            "-sn", # Don't display the score
+            "--max-module-lines=550",
+            "--unsafe-load-any-extension=y",
+            "--disable=fixme,too-many-function-args,unsubscriptable-object,\
+              consider-using-with,protected-access,too-many-statements,\
+              too-many-public-methods,too-many-branches,duplicate-code,\
+              invalid-name,missing-function-docstring,missing-module-docstring,\
+              missing-class-docstring,too-many-locals,too-many-instance-attributes,\
+              too-few-public-methods,too-many-arguments,c-extension-no-member"
           ]
 
   - repo: https://github.com/nbQA-dev/nbQA
     rev: 1.10.0
     hooks:
      - id: nbqa-pylint
+       name: nbqa pylint on Jupyter Notebooks
        additional_dependencies: [pylint==4.2.1]
        args:
         - "--disable=fixme,missing-module-docstring,missing-function-docstring,\
