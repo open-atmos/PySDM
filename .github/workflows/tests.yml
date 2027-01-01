@@ -28,7 +28,7 @@ jobs:
         platform: [ ubuntu-24.04, windows-latest ]
         python-version: [ "3.11", "3.12" ]
         include:
-          - platform: macos-latest
+          - platform: macos-15
             python-version: "3.12"
     runs-on: ${{ matrix.platform }}
     steps:
@@ -94,7 +94,7 @@ jobs:
         platform: [ ubuntu-24.04, windows-latest ]
         python-version: [ "3.11", "3.12" ]
         include:
-          - platform: macos-latest
+          - platform: macos-15
             python-version: "3.12"
     runs-on: ${{ matrix.platform }}
     env:
