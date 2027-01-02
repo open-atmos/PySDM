@@ -236,7 +236,7 @@ def simulation(
     env = Box(dt=time_step, dv=volume, backend=CPU(formulae=formulae))
     env["T"] = initial_temperature
     env["a_w_ice"] = np.nan
-    env["RH"] = 1 + np.finfo(float).eps
+    env["RH"] = 1 + np.finfo(float).eps  # pylint: disable=no-member
 
     particulator = Particulator(
         n_sd=n_sd,
