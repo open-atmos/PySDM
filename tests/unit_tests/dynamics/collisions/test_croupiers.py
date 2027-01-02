@@ -50,7 +50,7 @@ def test_final_state(croupier, backend_class):
     # Assert
     diff = np.diff(
         particulator.attributes["cell id"][
-            particulator.attributes._ParticleAttributes__idx
+            particulator.attributes._ParticleAttributes__idx  # pylint: disable=no-member
         ]
     )
     assert (diff >= 0).all()
