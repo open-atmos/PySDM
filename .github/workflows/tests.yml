@@ -136,6 +136,7 @@ jobs:
             test-suite: "unit_tests/dynamics/collisions"
         include:
           - platform: "macos-15"
+            python-version: "3.12"
             test-suite: "unit_tests/dynamics/condensation, unit_tests/dynamics/collisions"
       fail-fast: true
     runs-on: ${{ matrix.platform }}
@@ -174,12 +175,16 @@ jobs:
           - "tests/smoke_tests/kinematic_2d"
         include:
           - platform: "macos-15"
+            python-version: "3.12"
             test-suite: "tests/smoke_tests/parcel_a" # TODO #1406 was excluded
           - platform: "macos-15"
+            python-version: "3.12"
             test-suite: "tests/smoke_tests/no_env tests/smoke_tests/box tests/tutorials_tests" # TODO #1406 was excluded
           - platform: "macos-15"
+            python-version: "3.12"
             test-suite: "tests/smoke_tests/parcel_b tests/smoke_tests/parcel_c tests/smoke_tests/parcel_d"
           - platform: "macos-15"
+            python-version: "3.12"
             test-suite: "tests/smoke_tests/no_env tests/tutorials_tests tests/smoke_tests/kinematic_2d tests/smoke_tests/kinematic_1d"
       fail-fast: true
     runs-on: ${{ matrix.platform }}
