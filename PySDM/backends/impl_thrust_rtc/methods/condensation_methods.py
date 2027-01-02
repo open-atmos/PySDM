@@ -369,7 +369,7 @@ class CondensationMethods(
             auto dml_dt = (ml_new[i] - ml_old[i]) / dt;
             auto d_water_vapour_mixing_ratio__dt_corrected = - dml_dt / m_d[i];
             auto dthd_dt_corr = {phys.state_variable_triplet.dthd_dt.c_inline(
-                rhod='rhod_copy[i]', thd='pthd[i]', T='T[i]',
+                thd='pthd[i]', T='T[i]',
                 d_water_vapour_mixing_ratio__dt='d_water_vapour_mixing_ratio__dt_corrected',
                 lv='lv[i]'
             )};

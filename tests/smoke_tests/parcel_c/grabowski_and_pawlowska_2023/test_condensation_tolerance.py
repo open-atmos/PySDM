@@ -21,21 +21,25 @@ PRODUCTS = [
 
 N_SD = 25
 DZ = 10 * si.m
-VELOCITIES_CM_PER_S = (25, 100, 400)
 AEROSOLS = ("polluted",)
 
 
 @pytest.mark.parametrize(
-    "rtol_cond",
+    "w_cm_per_s, rtol_cond",
     (
-        condensation_tolerance,
+        (25, condensation_tolerance),
+        (100, condensation_tolerance),
+        (400, condensation_tolerance),
         pytest.param(
-            condensation.DEFAULTS.rtol_thd, marks=pytest.mark.xfail(strict=True)
+            25, condensation.DEFAULTS.rtol_thd, marks=pytest.mark.xfail(strict=True)
         ),
+        pytest.param(
+            100, condensation.DEFAULTS.rtol_thd, marks=pytest.mark.xfail(strict=True)
+        ),
+        (400, condensation.DEFAULTS.rtol_thd),
     ),
 )
 @pytest.mark.parametrize("aerosol", AEROSOLS)
-@pytest.mark.parametrize("w_cm_per_s", VELOCITIES_CM_PER_S)
 def test_condensation_tolerance(
     rtol_cond: float,
     w_cm_per_s: int,

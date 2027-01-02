@@ -112,7 +112,6 @@ def _make_solve(formulae):  # pylint: disable=too-many-statements,too-many-local
         m_d_mean,
         air_density,
         air_dynamic_viscosity,
-        rhod,
         pvs,
         lv,
     ):
@@ -162,7 +161,7 @@ def _make_solve(formulae):  # pylint: disable=too-many-statements,too-many-local
             dy_dt[idx_x + i] = jit_formulae.diffusion_coordinate__dx_dt(m, dm_dt)
             sum_n_dm_dt += n[i] * dm_dt
         dy_dt[idx_thd] = dot_thd + jit_formulae.state_variable_triplet__dthd_dt(
-            rhod, thd, T, dot_water_vapour_mixing_ratio - sum_n_dm_dt / m_d_mean, lv
+            thd, T, dot_water_vapour_mixing_ratio - sum_n_dm_dt / m_d_mean, lv
         )
 
     @numba.njit(**{**JIT_FLAGS, **{"parallel": False}})
@@ -216,7 +215,6 @@ def _make_solve(formulae):  # pylint: disable=too-many-statements,too-many-local
             m_d_mean,
             air_density,
             air_dynamic_viscosity,
-            rhod,
             pvs,
             jit_formulae.latent_heat_vapourisation__lv(T),
         )
