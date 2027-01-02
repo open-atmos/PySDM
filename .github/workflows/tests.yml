@@ -28,7 +28,7 @@ jobs:
         platform: [ ubuntu-24.04, windows-latest ]
         python-version: [ "3.11", "3.12" ]
         include:
-          - platform: macos-latest
+          - platform: macos-15
             python-version: "3.12"
     runs-on: ${{ matrix.platform }}
     steps:
@@ -67,7 +67,7 @@ jobs:
         platform: [ ubuntu-24.04, windows-latest ]
         python-version: [ "3.11", "3.12" ]
         include:
-          - platform: macos-latest
+          - platform: macos-15
             python-version: "3.12"
     runs-on: ${{ matrix.platform }}
     env:
@@ -103,6 +103,14 @@ jobs:
         exclude:
           - platform: "macos-15"
             test-suite: "unit_tests/!(dynamics)"
+          - platform: "macos-15"
+            test-suite: "unit_tests/dynamics/condensation"
+          - platform: "macos-15"
+            test-suite: "unit_tests/dynamics/collisions"
+        include:
+          - platform: "macos-15"
+            python-version: "3.12"
+            test-suite: "unit_tests/dynamics/condensation, unit_tests/dynamics/collisions"
       fail-fast: true
     runs-on: ${{ matrix.platform }}
     timeout-minutes: ${{ startsWith(matrix.platform, 'ubuntu-') && 30 || 40 }}
@@ -128,7 +136,7 @@ jobs:
     needs: [ env-nonunit-tests-setup ]
     strategy:
       matrix:
-        platform: [ ubuntu-24.04, macos-15, windows-latest ]
+        platform: [ ubuntu-24.04, windows-latest ]
         python-version: [ "3.12" ]
         test-suite:
           - "tests/smoke_tests/no_env tests/smoke_tests/box tests/tutorials_tests"
@@ -141,27 +149,19 @@ jobs:
         include:
           - platform: "macos-15"
             python-version: "3.12"
-            test-suite: "tests/smoke_tests/parcel_b tests/smoke_tests/parcel_c tests/smoke_tests/parcel_d" # combined for macos
+            test-suite: "tests/smoke_tests/parcel_a" # TODO #1406 was excluded
           - platform: "macos-15"
             python-version: "3.12"
-            test-suite: "tests/smoke_tests/no_env tests/tutorials_tests tests/smoke_tests/kinematic_2d tests/smoke_tests/kinematic_1d" # combined for macos
-        exclude:
-          # TODO #1406
+            test-suite: "tests/smoke_tests/no_env tests/tutorials_tests"
+#          - platform: "macos-15" # TODO #1406
+#            python-version: "3.12"
+#            test-suite: tests/smoke_tests/box
           - platform: "macos-15"
-            test-suite: "tests/smoke_tests/no_env tests/smoke_tests/box tests/tutorials_tests"
+            python-version: "3.12"
+            test-suite: "tests/smoke_tests/parcel_b tests/smoke_tests/parcel_c tests/smoke_tests/parcel_d"
           - platform: "macos-15"
-            test-suite: "tests/smoke_tests/parcel_a"
-          # test-suites already included in combined run
-          - platform: "macos-15"
-            test-suite: "tests/smoke_tests/kinematic_1d"
-          - platform: "macos-15"
-            test-suite: "tests/smoke_tests/kinematic_2d"
-          - platform: "macos-15"
-            test-suite: "tests/smoke_tests/parcel_b"
-          - platform: "macos-15"
-            test-suite: "tests/smoke_tests/parcel_c"
-          - platform: "macos-15"
-            test-suite: "tests/smoke_tests/parcel_d"
+            python-version: "3.12"
+            test-suite: "tests/smoke_tests/no_env tests/tutorials_tests tests/smoke_tests/kinematic_2d tests/smoke_tests/kinematic_1d"
       fail-fast: true
     runs-on: ${{ matrix.platform }}
     timeout-minutes: ${{ startsWith(matrix.platform, 'windows-') && 35 || 25 }}
@@ -187,7 +187,7 @@ jobs:
     needs: [env-nonunit-tests-setup]
     strategy:
       matrix:
-        platform: [ubuntu-24.04, macos-15, windows-latest]
+        platform: [ubuntu-24.04, windows-latest]
         python-version: ["3.12"]
         test-suite:
           - "isotopes_chemistry_extraterrestrial"
@@ -204,21 +204,19 @@ jobs:
           - "multi-process_d"
           - "multi-process_e"
         include:
-          - platform: "macos-15"
+          - platform: macos-15
             python-version: "3.12"
-            test-suite: "multi-process_a,multi-process_b"
-          - platform: "macos-15"
+            test-suite: "multi-process_a,multi-process_b,multi-process_c_breakup"
+          - platform: macos-15
             python-version: "3.12"
-            test-suite: "multi-process_d,multi-process_e"
+            test-suite: "multi-process_d,multi-process_e,coagulation,condensation_a"
+          - platform: macos-15
+            python-version: "3.12"
+            test-suite: "condensation_b,condensation_c,condensation_d"
+          - platform: macos-15
+            python-version: "3.12"
+            test-suite: "immersion_freezing,homogeneous_freezing,isotopes_chemistry_extraterrestrial"
         exclude:
-          - platform: "macos-15"
-            test-suite: "multi-process_a"
-          - platform: "macos-15"
-            test-suite: "multi-process_b"
-          - platform: "macos-15"
-            test-suite: "multi-process_d"
-          - platform: "macos-15"
-            test-suite: "multi-process_e"
           # TODO #1870
           - platform: "ubuntu-24.04"
             test-suite: "homogeneous_freezing"
