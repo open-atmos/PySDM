@@ -65,6 +65,7 @@ dependencies = [
   "chempy",
   "pyevtk",
   "pyparsing",
+    "pint_lite",
 ]
 
 [project.optional-dependencies]

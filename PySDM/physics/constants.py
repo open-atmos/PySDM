@@ -1,22 +1,38 @@
 """
 Collection of constants with dimensional analysis handled with
 [Pint](https://pypi.org/project/Pint/)'s package `UnitRegistry` for test
-purposes and mocked with `PySDM.physics.impl.fake_unit_registry.FakeUnitRegistry` by default.
+purposes and mocked with `pint_lite.LiteUnitRegistry` version by default.
 """
 
 import os
 import time
+from dataclasses import make_dataclass
 
 import numpy as np
 import pint
 from scipy import constants as sci
+import pint_lite
 
-from .impl.fake_unit_registry import FakeUnitRegistry
 from .impl.flag import DIMENSIONAL_ANALYSIS
 
 si = pint.UnitRegistry()
 if not DIMENSIONAL_ANALYSIS:
-    si = FakeUnitRegistry(si)
+    si = pint_lite.distill(
+        si,
+        add_prefixes=(
+            "hecto",
+            "centi",
+            "micro",
+            "milli",
+            "nano",
+        ),
+        add_units=(
+            "hertz",
+            "permille",
+            "percent",
+        ),
+    )
+    si = make_dataclass("FakeUnitRegistry", si._fields)(*si)
 
 
 def convert_to(value, unit):
