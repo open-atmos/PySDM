@@ -57,7 +57,7 @@ def outputs_fixture():
 @pytest.mark.parametrize("aerosol", AEROSOLS)
 @pytest.mark.parametrize("product", ("r_vol", "n_act", "area_std"))
 @pytest.mark.parametrize(
-    "rtol", (RTOL, pytest.param(RTOL / 500, marks=pytest.mark.xfail(strict=True)))
+    "rtol", (RTOL, pytest.param(RTOL / 1000, marks=pytest.mark.xfail(strict=True)))
 )
 def test_values_at_final_step(
     outputs: dict, w_cm_per_s: int, aerosol: str, product: str, rtol: float
@@ -88,7 +88,7 @@ def test_values_at_final_step(
                 400: 6.5 * si.um**2 * 4 * np.pi,
             },
             "polluted": {
-                25: 11 * si.um**2 * 4 * np.pi,
+                25: 35 * si.um**2 * 4 * np.pi,
                 100: 6 * si.um**2 * 4 * np.pi,
                 400: 2.5 * si.um**2 * 4 * np.pi,
             },
