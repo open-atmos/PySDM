@@ -154,7 +154,7 @@ def simulation(
 
     env["T"] = initial_temperature
     env["a_w_ice"] = np.nan
-    env["RH"] = 1 + np.finfo(float).eps
+    env["RH"] = 1 + np.finfo(float).eps  # pylint: disable=no-member
     svp = particulator.formulae.saturation_vapour_pressure
 
     cell_id = 0

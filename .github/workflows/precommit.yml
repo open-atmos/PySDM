@@ -20,14 +20,23 @@ on:
 jobs:
   precommit:
     runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        platform: [ubuntu-24.04]
+        python-version: ["3.12"]
+
     steps:
       - uses: actions/checkout@v4.1.6
-      - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
-      - run: |
-          pip install pre-commit
-          pre-commit run --all-files --show-diff-on-failure
+          submodules: recursive
+          fetch-depth: 0
+      - uses: ./.github/actions/env-setup
+        with:
+          python-version: ${{ matrix.python-version }}
+          setup-name: nonunit-tests-${{ matrix.platform }}-${{ matrix.python-version }}
+
+      - run: pip install pre-commit pylint nbqa
+      - run: pre-commit run --all-files --show-diff-on-failure
       - if: ${{ failure() }}
         run: git diff
 
@@ -38,10 +47,9 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0  # https://github.com/pypa/setuptools_scm/issues/480
-      - run: |
-          pip install -r tests/devops_tests/requirements.txt
-          pip install "ghapi<2.0.0" "fastcore<2"
+      - run: pip install -r tests/devops_tests/requirements.txt
+      - run: pip install "ghapi<2.0.0" "fastcore<2"
       - env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: pytest  ${{ env.pytest_options }} -k "not test_run_notebooks" tests/devops_tests
+        run: pytest ${{ env.pytest_options }} -k "not test_run_notebooks" tests/devops_tests
 
