@@ -29,7 +29,9 @@ class Storage:
 
     def setup_temporary_directory(self):
         self.cleanup()
-        self.temp_dir = tempfile.TemporaryDirectory()
+        self.temp_dir = (
+            tempfile.TemporaryDirectory()  # pylint: disable=consider-using-with
+        )
         self.dir_path = self.temp_dir.name
 
     def init(self, settings):
