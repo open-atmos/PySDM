@@ -133,7 +133,8 @@ class CondensationMethods(BackendMethods):
                 cell_id = cell_order[i]
                 cell_start = cell_start_arg[cell_id]
                 cell_end = cell_start_arg[cell_id + 1]
-                if cell_end - cell_start == 0:
+                n_sd_in_cell = cell_end - cell_start
+                if n_sd_in_cell == 0:
                     continue
 
                 (
